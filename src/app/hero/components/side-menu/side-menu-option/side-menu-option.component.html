@@ -1,0 +1,20 @@
+@for (menu of menuOptions; track menu.nombre) {
+  <li>
+    <a
+      [routerLink]="menu.ruta"
+      routerLinkActive="text-white bg-purple-700 hover:bg-purple-500 dark:bg-purple-600"
+      #isRutaActiva="routerLinkActive"
+      [ngClass]="{
+        'text-gray-500 bg-gray-50 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white': !isRutaActiva.isActive
+      }"
+      class="inline-flex items-center ml-2 mb-2 rounded-lg px-4 py-3 w-full transition-colors duration-200">
+      <div class="mr-2">
+        <i [class]="menu.icono"></i>
+      </div>
+      {{ menu.nombre }}
+    </a>
+  </li>
+}
+<!-- class="text-white bg-purple-700 hover:bg-purple-500 rounded-lg active dark:bg-purple-600" -->
+
+<!-- hover:text-gray-900 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white -->
