@@ -1,7 +1,7 @@
 export interface HeroResponse {
   response:      string;
   "results-for": string;
-  heroes:       HeroItem[];
+  results:       HeroItem[];
 }
 
 export interface HeroItem {
