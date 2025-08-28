@@ -13,7 +13,8 @@ export class HeroService {
   }
 
   searchHeroes(heroe: string): Observable<HeroResponse> {
-    return this.http.get<HeroResponse>(`${environment.heroApiUrl}/${environment.heroApikey}/search/${heroe}`)
+    return this.http.get<HeroResponse>(`/api/${environment.heroApikey}/search/${heroe}`)
+    // return this.http.get<HeroResponse>(`${environment.heroApiUrl}/${environment.heroApikey}/search/${heroe}`)
       .pipe(
         tap(respuesta => console.log({ tap: respuesta }))
       );
