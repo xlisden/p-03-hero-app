@@ -13,11 +13,9 @@ export class SearchPageComponent {
   heroes = signal<Hero[]>([]);
 
   onSearch(nombre: string) {
-    console.log(`onSearch-nombre => ${nombre}`);
     this.heroService.searchHeroes(nombre).subscribe(
       (respuesta) => {
         this.heroes.set(respuesta);
-        console.log(this.heroes());
       }
     );
   }

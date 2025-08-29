@@ -1,22 +1,22 @@
-<div class="p-6 mt-3 bg-gray-50 rounded-lg w-full">
+<div class="p-6 bg-gray-50 rounded-lg w-full">
   <div class="grid grid-cols-2 md:grid-cols-12 items-center">
-    <div class="md:col-span-10 relative z-0 w-full mb-5 group">
+    <div class="lg:col-span-10 md:col-span-10 relative z-0 w-full mb-5 group">
       <input type="text" name="float_search" id="float_search"
         class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-purple-500 focus:outline-none focus:ring-0 focus:border-purple-600 peer"
         placeholder=" " required #txtSearch (keyup.enter)="onSearch(txtSearch.value)"/>
       <label for="float_search"
         class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-purple-600 peer-focus:dark:text-purple-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
-        Buscar por nombre de heroe </label>
+        Buscar por nombre de héroe </label>
     </div>
     <button type="submit" (click)="onSearch(txtSearch.value)"
-      class="ml-3 md:col-span-2 text-white bg-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2 text-center dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-800">
+      class="ml-3 lg:col-span-2 md:col-span-2 text-white bg-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2 text-center dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-800">
       Buscar</button>
   </div>
 
   <div class="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4">
-    <hero-card />
-    <hero-card />
-    <hero-card />
+    @for (hero of heroes(); track hero.id) {
+      <hero-card [nombre]="hero.nombre" [nombreCompleto]="hero.nombreCompleto" [imagen]="hero.imagen"/>
+    }
   </div>
 </div>
 <!-- text-medium text-gray-500 dark:text-gray-400 dark:bg-gray-800 -->

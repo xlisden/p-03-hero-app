@@ -1,8 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, input, signal, ɵsetClassDebugInfo } from '@angular/core';
+import { Hero } from '../../interfaces/hero.interface';
 
 @Component({
   selector: 'hero-card',
-  imports: [],
   templateUrl: './hero-card.component.html',
 })
-export class HeroCardComponent { }
+export class HeroCardComponent {
+  nombre = input.required<string>();
+  nombreCompleto = input.required<string>();
+  imagen = input.required<string>();
+
+}
