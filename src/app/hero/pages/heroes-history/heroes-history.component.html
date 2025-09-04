@@ -1,0 +1,8 @@
+<div class="p-6 bg-gray-50 rounded-lg w-full">
+  <h2 class="text-2xl font-semibold">{{ hero() }}</h2>
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4">
+    @for (hero of herosByKey(); track hero.id) {
+      <hero-card [nombre]="hero.nombre" [nombreCompleto]="hero.nombreCompleto" [imagen]="hero.imagen" />
+    }
+  </div>
+</div>

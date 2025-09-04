@@ -8,15 +8,18 @@ import { Hero } from '../../interfaces/hero.interface';
   imports: [HeroCardComponent],
   templateUrl: './search-page.component.html',
 })
-export class SearchPageComponent {
+export default class SearchPageComponent {
   heroService = inject(HeroService);
   heroes = signal<Hero[]>([]);
+  heroquery = '';
 
   onSearch(nombre: string) {
+    this.heroquery = nombre;
     this.heroService.searchHeroes(nombre).subscribe(
       (respuesta) => {
         this.heroes.set(respuesta);
       }
     );
+    (document.getElementById("float_search") as HTMLInputElement).value = "";
   }
 }
